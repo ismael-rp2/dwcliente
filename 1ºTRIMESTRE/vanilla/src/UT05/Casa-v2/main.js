@@ -1,9 +1,17 @@
 "use strict";
 
 import { peliculas } from "./datos.js";
+import {
+    mostrarPeliculas,
+    filtrarPorDirector,
+    filtrarPorPrecioMaximo,
+} from "./biblioteca.js";
 
-import { obtenerPeliculasLargasEnCartelera } from "./biblioteca.js";
+// 1. Pintado inicial
+mostrarPeliculas(peliculas, `fichaPelicula`);
 
-console.log(`Ejercicio 1`);
-const ejercicio1 = obtenerPeliculasLargasEnCartelera(peliculas);
-console.log(ejercicio1);
+// 2. Comprobación del filtro tras 3 segundos (se actualizará en pantalla)
+setTimeout(() => {
+    const peliculasNolan = filtrarPorDirector(peliculas, `Christopher Nolan`);
+    mostrarPeliculas(peliculasNolan, `fichaPelicula`);
+}, 3000);

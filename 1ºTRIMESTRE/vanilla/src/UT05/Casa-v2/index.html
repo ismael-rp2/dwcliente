@@ -1,16 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicio casa v.2</title>
-</head>
-<body style="background-color: rgb(28, 28, 28); color: white;">
-    
-    <h1>Ejercicio en casa v.2</h1>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineDAW — Cartelera</title>
+    <link rel="stylesheet" href="./estilos.css" />
+  </head>
+  <body>
+    <header id="cabeceraPrincipal">
+      <h1>CineDAW — Cartelera</h1>
+      <div id="panelEstadisticas" class="panel-info">
+        <!-- Fase siguiente: estadísticas dinámicas -->
+      </div>
+    </header>
+
+    <section id="panelControl">
+      <div id="botoneraAcciones">
+        <button id="btnTodas">Ver Cartelera Completa</button>
+        <button id="btnNolan">Solo Nolan</button>
+        <button id="btnBaratas">Menos de 9€</button>
+        <button id="btnAuditar">Auditar Aforo</button>
+      </div>
+      <div id="zonaMensajes" class="mensajes-usuario"></div>
+    </section>
+
     <main>
-        <section id="fichaPelicula"></section>
+      <section id="fichaPelicula" class="grid-catalogo"></section>
     </main>
+
     <script type="module" src="./main.js"></script>
-</body>
+  </body>
 </html>
