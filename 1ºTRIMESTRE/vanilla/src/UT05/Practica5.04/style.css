@@ -1,0 +1,131 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: rgb(0, 5, 46);
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: 25px;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* PRIMER DIV (Superior): Contenedor de piezas aleatorias */
+body > div:nth-of-type(1) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 560px;
+    min-height: 115px;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 2px dashed rgba(56, 189, 248, 0.4);
+    border-radius: 12px;
+}
+
+/* Estilo de cada pieza del rompecabezas */
+body > div:nth-of-type(1) img,
+body > div:nth-of-type(2) img {
+    width: 95px;
+    height: 95px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: grab;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+body > div:nth-of-type(1) img:active,
+body > div:nth-of-type(2) img:active {
+    cursor: grabbing;
+    transform: scale(1.05);
+}
+
+/* SEGUNDO DIV (Medio): Grilla 3x3 */
+body > div:nth-of-type(2) {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 5px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Cada una de las 9 casillas dentro de la grilla */
+body > div:nth-of-type(2) > div {
+    width: 100px;
+    height: 100px;
+    background-color: rgba(0, 5, 46, 0.7);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* Efecto al pasar una pieza por encima de una casilla */
+body > div:nth-of-type(2) > div.sobre {
+    background-color: rgba(56, 189, 248, 0.25);
+    border-color: #38bdf8;
+}
+
+/* Ajuste para que la imagen llene toda la casilla al soltarla */
+body > div:nth-of-type(2) > div img {
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+/* Efecto visual al ganar */
+body > div:nth-of-type(2).completado {
+    gap: 0;
+    border-color: #10b981;
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+    transition: all 0.4s ease;
+}
+
+body > div:nth-of-type(2).completado > div {
+    border: none;
+    border-radius: 0;
+}
+
+/* TERCER DIV (Inferior): Botón de reiniciar */
+body > div:nth-of-type(3) {
+    background-color: #0284c7;
+    padding: 12px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+body > div:nth-of-type(3):hover {
+    background-color: #0369a1;
+}
+
+body > div:nth-of-type(3):active {
+    transform: translateY(2px);
+}
